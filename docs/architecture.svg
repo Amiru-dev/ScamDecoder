@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#14191d" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e24a2a"/>
+    </marker>
+    <marker id="arrowLight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0c6b60"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="800" fill="#f3efe7"/>
+  <rect width="1400" height="800" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="50" y="52" font-family="JetBrains Mono, Consolas, monospace" font-size="12" letter-spacing="2.4" fill="#e24a2a" font-weight="600">SYSTEM ARCHITECTURE</text>
+  <text x="50" y="102" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#14191d">ScamDecoder: four agents, one evidence trail</text>
+  <text x="50" y="132" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="15" fill="#5f6968">Paste a suspicious message → inspect without opening links → challenge the verdict → explain what to do next.</text>
+
+  <!-- Browser / client -->
+  <rect x="50" y="172" width="300" height="552" rx="24" fill="#14191d"/>
+  <text x="74" y="206" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" letter-spacing="1.6" fill="#9aa5a7">BROWSER · NEXT.JS CLIENT</text>
+  <text x="74" y="236" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#fbf9f4">Privacy-first workspace</text>
+
+  <rect x="72" y="258" width="256" height="52" rx="14" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="88" y="280" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbf9f4">Landing &amp; methodology pages</text>
+  <text x="88" y="297" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#aeb7b8">Proof, samples, transparent benchmark</text>
+
+  <rect x="72" y="320" width="256" height="52" rx="14" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="88" y="342" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbf9f4">Analyzer input</text>
+  <text x="88" y="359" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#aeb7b8">Paste text, samples, channel, EN / हिंदी</text>
+
+  <rect x="72" y="382" width="256" height="52" rx="14" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="88" y="404" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbf9f4">Screenshot OCR on-device</text>
+  <text x="88" y="421" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#aeb7b8">Tesseract.js · image never uploaded</text>
+
+  <rect x="72" y="444" width="256" height="52" rx="14" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="88" y="466" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbf9f4">Report UI + live agent trace</text>
+  <text x="88" y="483" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#aeb7b8">Verdict, highlights, link intel, next steps</text>
+
+  <rect x="72" y="506" width="256" height="52" rx="14" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="88" y="528" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fbf9f4">Optional local history</text>
+  <text x="88" y="545" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#aeb7b8">Browser localStorage only · max 6 entries</text>
+
+  <rect x="72" y="584" width="256" height="112" rx="18" fill="#d9f36b" fill-opacity="0.12" stroke="#d9f36b" stroke-opacity="0.3"/>
+  <text x="88" y="610" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#d9f36b">PRIVACY BY DESIGN</text>
+  <text x="88" y="634" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#eef7c8">No database. No message logs.</text>
+  <text x="88" y="653" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#eef7c8">Messages exist only in memory during</text>
+  <text x="88" y="671" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#eef7c8">the request. Links are never opened.</text>
+
+  <!-- Browser -> API arrow -->
+  <line x1="352" y1="218" x2="376" y2="218" stroke="#e24a2a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- API / orchestrator bar -->
+  <rect x="380" y="172" width="970" height="92" rx="22" fill="#fbf9f4" stroke="#14191d" stroke-opacity="0.14"/>
+  <text x="402" y="196" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#e24a2a">SERVER · NEXT.JS ROUTE HANDLER</text>
+  <text x="402" y="224" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#14191d">POST /api/analyze</text>
+  <text x="402" y="246" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12" fill="#5f6968">Validate → rate limit → run pipeline → stream NDJSON events</text>
+
+  <rect x="742" y="190" width="118" height="26" rx="13" fill="#f3efe7" stroke="#d6d0c4"/>
+  <text x="757" y="207" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#2c3439">zod validation</text>
+  <rect x="870" y="190" width="92" height="26" rx="13" fill="#f3efe7" stroke="#d6d0c4"/>
+  <text x="885" y="207" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#2c3439">rate limit</text>
+  <rect x="972" y="190" width="150" height="26" rx="13" fill="#fae2d9" stroke="#e24a2a" stroke-opacity="0.3"/>
+  <text x="987" y="207" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#b53417">stream: stage events</text>
+  <text x="1074" y="246" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12" fill="#5f6968">max 5,000 chars · 300 char context</text>
+  <rect x="1162" y="190" width="166" height="26" rx="13" fill="#d9f36b"/>
+  <text x="1177" y="207" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#14191d" font-weight="700">4 agents · 1 visible trace</text>
+
+  <!-- Orchestrator line label -->
+  <text x="380" y="296" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" letter-spacing="1.3" fill="#5f6968">ORCHESTRATED PIPELINE · SEQUENTIAL HANDOFFS</text>
+
+  <!-- Agent cards -->
+  <!-- 01 Evidence Collector -->
+  <rect x="380" y="310" width="230" height="270" rx="22" fill="#fbf9f4" stroke="#14191d" stroke-opacity="0.14"/>
+  <rect x="380" y="310" width="230" height="6" rx="3" fill="#0c6b60"/>
+  <text x="402" y="346" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#a3acab" font-weight="600">01</text>
+  <circle cx="580" cy="342" r="14" fill="#dbeee8"/>
+  <path d="M573 342h14M580 335v14" stroke="#0c6b60" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="402" y="380" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#14191d">Evidence Collector</text>
+  <rect x="402" y="392" width="154" height="24" rx="12" fill="#dbeee8"/>
+  <text x="414" y="408" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#0c6b60" font-weight="600">deterministic tools</text>
+  <text x="402" y="440" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• URLs (incl. defanged), phones,</text>
+  <text x="402" y="457" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  UPI IDs, amounts, text stats</text>
+  <text x="402" y="480" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Domain heuristics: brand</text>
+  <text x="402" y="497" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  lookalikes, TLD, shorteners, IP</text>
+  <text x="402" y="520" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• RDAP age · Safe Browsing</text>
+  <text x="402" y="537" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Never opens the destination</text>
+  <rect x="402" y="552" width="180" height="16" rx="8" fill="#14191d" fill-opacity="0.055"/>
+  <text x="410" y="564" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#5f6968">out: evidence bundle + link intel</text>
+
+  <line x1="612" y1="445" x2="622" y2="445" stroke="#e24a2a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 02 Scam Analyst -->
+  <rect x="626" y="310" width="230" height="270" rx="22" fill="#fbf9f4" stroke="#14191d" stroke-opacity="0.14"/>
+  <rect x="626" y="310" width="230" height="6" rx="3" fill="#e24a2a"/>
+  <text x="648" y="346" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#a3acab" font-weight="600">02</text>
+  <circle cx="826" cy="342" r="14" fill="#fae2d9"/>
+  <path d="M820 338h12M820 342h12M820 346h8" stroke="#e24a2a" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="648" y="380" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#14191d">Scam Analyst</text>
+  <rect x="648" y="392" width="180" height="24" rx="12" fill="#fae2d9"/>
+  <text x="660" y="408" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b53417" font-weight="600">local ML + optional LLM</text>
+  <text x="648" y="440" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• 13 transparent tactic rules</text>
+  <text x="648" y="463" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• TF-IDF + logistic regression</text>
+  <text x="648" y="480" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  trained on 110 labeled messages</text>
+  <text x="648" y="503" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Retrieval over 11 playbooks</text>
+  <text x="648" y="526" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• LLM quotes filtered to exact</text>
+  <text x="648" y="543" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  substrings of the message</text>
+  <rect x="648" y="552" width="180" height="16" rx="8" fill="#14191d" fill-opacity="0.055"/>
+  <text x="656" y="564" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#5f6968">out: verdict · risk · tactics</text>
+
+  <line x1="858" y1="445" x2="868" y2="445" stroke="#e24a2a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 03 Skeptic -->
+  <rect x="872" y="310" width="230" height="270" rx="22" fill="#fbf9f4" stroke="#14191d" stroke-opacity="0.14"/>
+  <rect x="872" y="310" width="230" height="6" rx="3" fill="#ad6807"/>
+  <text x="894" y="346" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#a3acab" font-weight="600">03</text>
+  <circle cx="1072" cy="342" r="14" fill="#f8ebd2"/>
+  <path d="M1066 346l4-9 4 9M1067.5 343h5" stroke="#ad6807" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="894" y="380" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#14191d">Skeptic / Verifier</text>
+  <rect x="894" y="392" width="154" height="24" rx="12" fill="#f8ebd2"/>
+  <text x="906" y="408" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#ad6807" font-weight="600">local or LLM reviewer</text>
+  <text x="894" y="440" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Checks every quote exists</text>
+  <text x="894" y="457" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  verbatim in the message</text>
+  <text x="894" y="480" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Weighs benign explanations</text>
+  <text x="894" y="497" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  (real OTP alerts, refunds, etc.)</text>
+  <text x="894" y="520" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Blocks one weak clue from</text>
+  <text x="894" y="537" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  carrying a scam verdict</text>
+  <rect x="894" y="552" width="188" height="16" rx="8" fill="#14191d" fill-opacity="0.055"/>
+  <text x="902" y="564" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#5f6968">out: adjusted score + challenges</text>
+
+  <line x1="1104" y1="445" x2="1114" y2="445" stroke="#e24a2a" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 04 Explainer -->
+  <rect x="1118" y="310" width="232" height="270" rx="22" fill="#fbf9f4" stroke="#14191d" stroke-opacity="0.14"/>
+  <rect x="1118" y="310" width="232" height="6" rx="3" fill="#14191d"/>
+  <text x="1140" y="346" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#a3acab" font-weight="600">04</text>
+  <circle cx="1320" cy="342" r="14" fill="#e8e2d6"/>
+  <path d="M1320 348c-4-3-6-5-6-8a3 3 0 016-1 3 3 0 016 1c0 3-2 5-6 8z" fill="none" stroke="#2c3439" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="1140" y="380" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#14191d">Family Explainer</text>
+  <rect x="1140" y="392" width="176" height="24" rx="12" fill="#e8e2d6"/>
+  <text x="1152" y="408" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#2c3439" font-weight="600">bilingual templates or LLM</text>
+  <text x="1140" y="440" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• Summary + what they want</text>
+  <text x="1140" y="463" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• 2–4 actions + verification</text>
+  <text x="1140" y="486" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• If already engaged: bank,</text>
+  <text x="1140" y="503" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  cybercrime.gov.in / 1930</text>
+  <text x="1140" y="526" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">• English &amp; हिंदी · never invents</text>
+  <text x="1140" y="543" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">  links, numbers, or guarantees</text>
+  <rect x="1140" y="552" width="188" height="16" rx="8" fill="#14191d" fill-opacity="0.055"/>
+  <text x="1148" y="564" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#5f6968">out: plain-language report</text>
+
+  <!-- Bottom shared boxes -->
+  <rect x="380" y="602" width="476" height="122" rx="22" fill="#14191d"/>
+  <text x="402" y="628" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#d9f36b">OPTIONAL LLM LAYER · OPENAI-COMPATIBLE</text>
+  <text x="402" y="653" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#fbf9f4">TokenRouter · OpenAI · OpenRouter · Groq · Ollama</text>
+  <text x="402" y="674" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c6cdce">Analyst + Verifier by default · Explainer optional</text>
+  <text x="402" y="695" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c6cdce">36s total budget · 26s analyst cap · automatic fallback on</text>
+  <text x="402" y="712" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c6cdce">timeout, HTTP error, invalid JSON, or language mismatch</text>
+
+  <rect x="874" y="602" width="476" height="122" rx="22" fill="#fbf9f4" stroke="#14191d" stroke-opacity="0.14"/>
+  <text x="896" y="628" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#e24a2a">LOCAL KNOWLEDGE · EVALUATION · TESTS</text>
+  <text x="896" y="653" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">11 playbooks · 13 tactic rules · 5 mitigating-signal rules</text>
+  <text x="896" y="674" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">110 training messages · 46 held-out evaluation cases</text>
+  <text x="896" y="695" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">Vitest suite (31 tests) · npm run eval · smoke:llm</text>
+  <text x="896" y="712" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c3439">No keys required for the full local pipeline</text>
+
+  <!-- LLM dashed connectors to agent cards -->
+  <path d="M742 602 C742 588 742 586 742 580" fill="none" stroke="#0c6b60" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowLight)"/>
+  <path d="M1002 602 C1002 588 990 586 990 580" fill="none" stroke="#0c6b60" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowLight)"/>
+  <path d="M1232 602 C1232 588 1232 586 1232 580" fill="none" stroke="#0c6b60" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowLight)"/>
+
+  <!-- Footer -->
+  <text x="50" y="760" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1" fill="#5f6968">SOLID = ALWAYS RUNS · DASHED = OPTIONAL LLM PATH · EVERY STEP IS RECORDED IN THE REPORT TRACE</text>
+  <text x="1350" y="760" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" letter-spacing="1" fill="#5f6968">SCAMDECODER · FORGEHACKS DEC 2026 · AI + CYBERSECURITY</text>
+  <line x1="50" y1="736" x2="1350" y2="736" stroke="#14191d" stroke-opacity="0.12"/>
+</svg>
