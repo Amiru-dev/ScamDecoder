@@ -1,6 +1,6 @@
 # ScamDecoder — Devpost submission kit
 
-Everything below is written to be pasted into Devpost after the manual steps are done. Replace every `[PLACEHOLDER]` before submitting.
+Everything below is written to be pasted into Devpost. The live demo and GitHub fields are filled in; update the remaining bracketed fields (`[PUBLIC_VIDEO_URL]`, `[PRELINT_POST_URL]`, and the real user-testing findings) before submitting.
 
 ## At a glance
 
@@ -10,11 +10,11 @@ Everything below is written to be pasted into Devpost after the manual steps are
 | **Track** | AI + Cybersecurity |
 | **Team** | Solo |
 | **Tagline** | Paste a suspicious SMS, WhatsApp, or email. Four AI agents decode the scammer's playbook, inspect links without opening them, and give you a calm plan in English or Hindi. |
-| **Live demo** | `[LIVE_DEMO_URL]` |
-| **GitHub** | `[GITHUB_URL]` |
+| **Live demo** | https://scam-decoder-ten.vercel.app/ |
+| **GitHub** | https://github.com/Amiru-dev/ScamDecoder |
 | **Video** | `[PUBLIC_VIDEO_URL]` |
 | **Architecture diagram** | Upload `docs/architecture.png` |
-| **Screenshots** | `docs/screenshots/landing.png`, `analyzer-result.png`, `mobile-result-top.png`, plus a Methodology page screenshot |
+| **Screenshots** | `docs/screenshots/landing.png`, `analyzer-result.png`, `mobile-result-top.png`, `methodology.png` |
 
 **Short description (Devpost elevator pitch):**
 
@@ -25,8 +25,8 @@ Everything below is written to be pasted into Devpost after the manual steps are
 Target: **submit by Dec 26 night IST**, and absolutely before **Dec 27, 10:30 PM IST / 12:00 PM ET**.
 
 - [ ] **Rotate the LLM API key** you used during development, then put the new key only in `.env.local` / Vercel env vars. Never commit `.env.local`.
-- [ ] **Push to a public GitHub repo.** Do not commit `.env.local`, `node_modules`, or `.next`. Confirm `README.md` renders with its images.
-- [ ] **Deploy** (Vercel is the simplest: import the repo, add `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_REASONING_EFFORT=none`, optional `LLM_BUDGET_MS=36000`; set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GITHUB_URL` after you know the URLs). Check `/api/health` reports `hybrid` if you added the key, then run one live check in an incognito window.
+- [x] **Push to a public GitHub repo.** Done — https://github.com/Amiru-dev/ScamDecoder is public (single clean initial commit; `.env.local` is ignored and was not tracked).
+- [x] **Deploy on Vercel.** Done — https://scam-decoder-ten.vercel.app/ (Production env vars set, `NEXT_PUBLIC_GITHUB_URL` set; `/api/health` reports `hybrid` on TokenRouter `deepseek/deepseek-v4.1-flash-1214-free`). Optional polish: add `NEXT_PUBLIC_SITE_URL=https://scam-decoder-ten.vercel.app` to Production and redeploy so metadata URLs use the live domain.
 - [ ] **Run 3–5 quick user tests** (a classmate, a parent, a teacher). Show one scam sample and one genuine OTP alert. Note what confused them and one quote you have permission to use. Add the real findings below under "Validation with users". Do not invent quotes.
 - [ ] **Record the demo video** using [`video-script.md`](video-script.md). Keep it under 3:00, upload it publicly to YouTube (or Vimeo), and open the link in an incognito window.
 - [ ] **Prelint Best Catch:** set up Prelint on the repo with code `FORGEDEC26`, open pull requests as you polish, screenshot the most interesting bug/drift it catches, and post it on X or LinkedIn tagging Prelint **before Dec 27, 12:00 PM ET**. Save the post URL to add to your submission notes.
@@ -100,7 +100,8 @@ ScamDecoder returns one evidence report:
 - **Held-out internal benchmark:** 46 curated messages (24 scams across 11 categories, 22 hard legitimate negatives including real OTP alerts, debits/credits, delivery OTPs, KYC completion notices, refunds to source, recruiter emails, and Hinglish "no OTP/PIN needed" messages).
 - **Local engine (offline, no LLM, no RDAP):** flagged **24/24 scams** with **0/22 false alarms** and 100% accuracy/F1 on this benchmark. Rules-only: 95.7% accuracy, 91.7% recall, 0% FPR. Classifier-only: 95.7% accuracy, 95.8% recall, 4.5% FPR. The hybrid fuses them and benefits from link risk. Full per-case results are in `evaluation-results.json`.
 - **Important caveat:** this benchmark is small, synthetic, and curated in-house. 100% here is optimistic and is **not** a claim of real-world accuracy. The classifier never trains on the held-out split, but the rules were designed with these patterns in mind.
-- **Live provider checks:** tested against a real OpenAI-compatible provider (TokenRouter, `deepseek/deepseek-v4.1-flash-1214-free`) on scam, genuine OTP, and Hindi cases; LLM calls typically finish in about 6–19 seconds total with instant local explanation, and fall back gracefully when the provider errors.
+- **Live provider checks:** tested against a real OpenAI-compatible provider (TokenRouter, `deepseek/deepseek-v4.1-flash-1214-free`) on scam, genuine OTP, and Hindi cases; LLM calls typically finish in about 6–30 seconds total (RDAP lookup and cold start vary) with instant local explanation, and fall back gracefully when the provider errors.
+- **Live deployment check (Dec 25, 2026):** https://scam-decoder-ten.vercel.app/ — `/api/health` returns `hybrid` on TokenRouter `deepseek/deepseek-v4.1-flash-1214-free`; the KYC sample streamed NDJSON events through Vercel and returned `likely_scam` 92/100 in ~31 s (cold start + RDAP + LLM); the genuine OTP sample in Hindi returned `likely_legit` 8/100 in ~8 s with a Devanagari summary; the analyzer rendered with no console errors or horizontal overflow.
 - **Product checks:** real RDAP lookups for established domains such as `sbi.co.in` and `google.com` worked; fake demo domains simply report unavailable/not-found. Screenshot OCR extracted the demo SMS in-browser. Desktop (1440 / 1000) and mobile (390 × 844) layouts were checked with no horizontal overflow.
 - **User testing:** `[ADD 2–3 REAL FINDINGS HERE — e.g. "5 testers; 4/5 understood the verdict in under 10 seconds; the first tester asked what RDAP meant, so we added the plain-language link explanation." Only add what actually happened.]`
 
