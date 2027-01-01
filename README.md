@@ -8,7 +8,7 @@ Paste a message or upload a screenshot. Four agents check the wording, inspect l
 
 Built solo for **ForgeHacks December 2026** · Track: **AI + Cybersecurity**
 
-**Live demo:** [scam-decoder-ten.vercel.app](https://scam-decoder-ten.vercel.app/) · **Code:** [github.com/Amiru-dev/ScamDecoder](https://github.com/Amiru-dev/ScamDecoder)
+**Live demo:** [scamdecoder.vercel.app](https://scamdecoder.vercel.app/) · **Code:** [github.com/Amiru-dev/ScamDecoder](https://github.com/Amiru-dev/ScamDecoder)
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.5-14191d?style=flat-square&logo=nextdotjs)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -119,9 +119,10 @@ Full per-case output lives in [`evaluation-results.json`](evaluation-results.jso
 
 - **31 automated tests** (Vitest): URL/extractor edge cases, domain heuristics, RDAP parsing and "never fetch target" behaviour, false-positive rules on real OTP/delivery/refund wording, local pipeline behaviour, streaming event order, Hindi output, prompt-injection text, mocked LLM merge/filtering, and provider-failure fallback.
 - **Real-provider smoke test** against TokenRouter (`deepseek/deepseek-v4.1-flash-1214-free`):
-  - KYC scam sample: hybrid, roughly 13–30 s end-to-end (RDAP lookup and cold start vary; ~31 s observed on the Vercel cold start); Analyst and Verifier via LLM, instant bilingual Explainer; expected `likely_scam`.
-  - Genuine HDFC OTP sample (Hindi request): hybrid, roughly 6–13 s; expected `likely_legit` with no false alarm, summary in Devanagari.
+  - KYC scam sample: hybrid, roughly 13–30 s end-to-end (RDAP lookup, cold start, and provider latency vary); Analyst and Verifier via LLM, instant bilingual Explainer; `likely_scam` (92/100 in testing).
+  - Genuine HDFC OTP sample (Hindi request): hybrid, roughly 6–13 s; `likely_legit` with no false alarm (8/100 in testing), summary in Devanagari.
   - Hindi output: Devanagari summary, actions, tactic labels, and limitations verified.
+  - **Automatic fallback observed live:** when the provider rate-limited requests (HTTP 429) or timed out, the pipeline fell back to the local engine and still returned complete reports (KYC `likely_scam` 79/100, genuine OTP `likely_legit` 11/100 with a Devanagari summary).
 - **RDAP live check:** `sbi.co.in` and `google.com` resolve to public registration records (age computed in days); our fake demo domains return unavailable/not-found and are handled without failing the report.
 - **Screenshot OCR:** Tesseract.js read the demo SMS screenshot in-browser and moved the extracted text into the editable input.
 - **Browser checks:** desktop (1440 / 1000) and mobile (390 × 844 emulation) layouts; no horizontal overflow.
@@ -277,7 +278,7 @@ The LLM success and fallback paths are covered with a mocked provider in [`tests
 
 ScamDecoder was written from scratch during ForgeHacks December 2026 (starting December 23, 2026) as a new repository. There is no pre-existing project code. The training and evaluation messages are synthetic and use fake links, phone numbers, and UPI IDs. Training examples are in [`src/lib/data/training.ts`](src/lib/data/training.ts); the held-out set is never used for training.
 
-The repo is public at [github.com/Amiru-dev/ScamDecoder](https://github.com/Amiru-dev/ScamDecoder) and deployed at [scam-decoder-ten.vercel.app](https://scam-decoder-ten.vercel.app/). Before submitting, the repo owner still needs to: rotate the development API key if not already done, add real user-test findings to the submission notes, record and publish the demo video, complete the Devpost form, and post the Prelint catch on X/LinkedIn. Those steps are listed in [`docs/submission.md`](docs/submission.md). Never commit `.env.local`.
+The repo is public at [github.com/Amiru-dev/ScamDecoder](https://github.com/Amiru-dev/ScamDecoder) and deployed at [scamdecoder.vercel.app](https://scamdecoder.vercel.app/). Before submitting, the repo owner still needs to: rotate the development API key if not already done, add real user-test findings to the submission notes, record and publish the demo video, complete the Devpost form, and post the Prelint catch on X/LinkedIn. Those steps are listed in [`docs/submission.md`](docs/submission.md). Never commit `.env.local`.
 
 ## License
 

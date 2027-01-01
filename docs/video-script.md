@@ -3,7 +3,7 @@
 Target length: **2:35–2:45** (hard limit is 3:00). Record at 1080p, browser zoom 100% on a 1440-wide window, with a clean browser profile (no bookmarks bar, no other tabs in frame). Use a clear microphone; no background music needed.
 
 **Before recording (15 minutes):**
-1. Open the live deployment at **https://scam-decoder-ten.vercel.app/** in a normal browser window (or run `npm run build && npm run start` locally). Pre-warm one request so the provider connection is warm; a cold KYC request on Vercel can take ~30 seconds.
+1. Open the live deployment at **https://scamdecoder.vercel.app/** in a normal browser window (or run `npm run build && npm run start` locally). Pre-warm one KYC request and check the trace: the Scam Analyst should show `TokenRouter · deepseek/...`. If it shows **Fallback** (the free provider can rate-limit with HTTP 429 or time out), wait a few minutes and retry, or use a different key/provider. If it still falls back, record the local path honestly and adjust the narration: the trace shows `local-ml+evidence (LLM fallback)` and the KYC verdict is ~79/100 instead of 92/100.
 2. Open these tabs in order: landing page, `/analyze?sample=kyc` (let it finish once, then reload so you can show the loading state if you want), `/analyze?sample=legit-otp`, `/analyze?sample=digital-arrest` (set Hindi once and run it ahead of time if you want to show the Hindi result without waiting), `/methodology`.
 3. Do a 10-second test recording to check audio level and that text is readable at 1080p.
 4. If the LLM takes 15+ seconds on camera, show 2–3 seconds of the live agent progress, then **jump-cut** to the finished report. Say "while the agents work" or use a simple "a few seconds later…" caption. Do not fake output.
@@ -96,7 +96,7 @@ Target length: **2:35–2:45** (hard limit is 3:00). Record at 1080p, browser zo
 **Voiceover:**
 > "ScamDecoder doesn't replace your bank, your judgment, or your family. It gives you thirty seconds of clarity before you act. Don't guess — decode."
 
-**End card (optional 3 seconds):** "ScamDecoder — Don't guess. Decode." · https://scam-decoder-ten.vercel.app/ · https://github.com/Amiru-dev/ScamDecoder · "Built for ForgeHacks December 2026 — AI + Cybersecurity".
+**End card (optional 3 seconds):** "ScamDecoder — Don't guess. Decode." · https://scamdecoder.vercel.app/ · https://github.com/Amiru-dev/ScamDecoder · "Built for ForgeHacks December 2026 — AI + Cybersecurity".
 
 ---
 
